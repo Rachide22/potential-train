@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sala de sinais gap</title>
+  <style>
+    body {
+      background-color: #040814;
+      color: #ffffff;
+      font-family: 'poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      background: linear-gradient(180deg, #0a1025 0%, #0b0f22 100%);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.15);
+    }
+
+    h1 {
+      color: #00eaff;
+      font-size: 1.7em;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      font-size: 0.9em;
+      color: #bbb;
+      margin-bottom: 15px;
+    }
+
+    .alerta {
+      background: rgba(0,255,255,0.08);
+      border-left: 4px solid #00eaff;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 0.9em;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .btn-registro {
+      background-color: #ff5500;
+    }
+
+    .btn-whatsapp {
+      background-color: #00eaff;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    .entradas {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .entrada {
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .rosa {
+      background: linear-gradient(90deg, #ff4fa2, #ff66b2);
+    }
+
+    .roxo {
+      background: linear-gradient(90deg, #8e2de2, #a26bff);
+    }
+
+    .azul {
+      background: linear-gradient(90deg, #007bff, #39aaff);
+    }
+
+    .faixas {
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 15px;
+    }
+
+    .faixas div {
+      margin: 5px 0;
+      background: rgba(255,255,255,0.05);
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .aviso {
+      color: #ff6666;
+      font-size: 0.8em;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    .brilho {
+      animation: piscar 1s ease-in-out 2;
+    }
+
+    @keyframes piscar {
+      0%, 100% { box-shadow: 0 0 0px #00eaff; }
+      50% { box-shadow: 0 0 15px #00eaff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 sala de sinais gap</h1>
+    <div class="status">sinais automáticos 24/7 • atualização a cada 1 minuto</div>
+
+    <div class="alerta">
+      <strong>📢 caro jogador:</strong><br>
+      para garantir acesso total aos sinais, crie sua conta na plataforma recomendada. se já possui, aguarde os sinais abaixo.
+    </div>
+
+    <p>🟢 <strong>332 pessoas online</strong></p>
+
+    <div class="buttons">
+      <a href="https://media1.placard.co.mz/redirect.aspx?pid=2229&bid=1514" class="btn btn-registro">🔥 criar conta</a>
+      <a href="https://chat.whatsapp.com/CsawhJMpl9iAeGvShuedyc?mode=ems_copy_t" class="btn btn-whatsapp">💬 grupo vip</a>
+    </div>
+
+    <p>⏳ próximo sinal em <strong id="contador">60</strong>s</p>
+    <p>🔔 novos sinais automáticos a cada minuto</p>
+
+    <div class="entradas" id="entradas">
+      <h3>📊 entradas confirmadas</h3>
+    </div>
+
+    <div class="faixas">
+      <div>💙 azul — 1.00x a 1.99x</div>
+      <div>💜 roxo — 2.00x a 9.99x</div>
+      <div>🌹 rosa — 10.00x a ∞ (80% entre 10–30x)</div>
+    </div>
+
+    <div class="aviso">
+      ⚠️ conteúdo de demonstração — ganhos mostrados são simulados. jogue com responsabilidade.
+    </div>
+  </div>
+
+  <script>
+    let tempo = 60;
+    const contador = document.getElementById('contador');
+    const entradas = document.getElementById('entradas');
+
+    function horaAtual() {
+      const data = new Date();
+      return data.toTimeString().split(' ')[0].slice(0,8);
+    }
+
+    function gerarSinais() {
+      entradas.innerHTML = '<h3>📊 entradas confirmadas</h3>';
+      const sinais = [
+        {cor: 'rosa', icone: '🌹', nome: 'rosa', mult: (Math.random() * 20 + 10).toFixed(2)},
+        {cor: 'roxo', icone: '💜', nome: 'roxo', mult: (Math.random() * 8 + 2).toFixed(2)},
+        {cor: 'azul', icone: '💙', nome: 'azul', mult: (Math.random() * 1 + 1).toFixed(2)}
+      ];
+
+      sinais.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = `entrada ${s.cor}`;
+        const hora = new Date();
+        hora.setSeconds(0);
+        hora.setMinutes(hora.getMinutes() + i);
+        const tempoStr = hora.toTimeString().split(' ')[0];
+        div.innerHTML = `<strong>${tempoStr}</strong><br>${s.icone} ${s.nome} • ${s.mult}x`;
+        entradas.appendChild(div);
+      });
+
+      entradas.classList.add('brilho');
+      setTimeout(() => entradas.classList.remove('brilho'), 1000);
+    }
+
+    function atualizarContador() {
+      contador.textContent = tempo;
+      tempo--;
+      if (tempo < 0) {
+        tempo = 60;
+        gerarSinais();
+      }
+    }
+
+    gerarSinais();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>
